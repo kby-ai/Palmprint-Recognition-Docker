@@ -91,7 +91,21 @@ This project demonstrates `KBY-AI`'s `Palmprint Recognition Server SDK`, which r
     ```
   - Send us the `machine code` and then we will give you a license key to make the `SDK` activate.
   
-    After that, update the `license.txt` file by overwriting the `license key` that you received. Then, run the `Docker` container again.
+    After that, update the `license.txt` file by overwriting the `license key` that you received. Then, run the `Docker` container again.</br>
+    It must then print:
+    
+    ```
+    activation: 0
+    init: 0
+    ```
+    
+    | Code | Meaning |
+    |---|---|
+    | 0 | Success |
+    | -1 | Invalid license, or online activation failed |
+    | -3 | License expired |
+    | -4 | Not activated |
+    | -5 | Models could not be loaded |
 
     ![image](https://github.com/user-attachments/assets/08865793-ee4e-4ede-aaf1-8fa70a8d8faa)
     
