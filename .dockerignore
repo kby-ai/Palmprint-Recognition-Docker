@@ -1,0 +1,8 @@
+# Send only what the image needs. This also keeps license.txt out of the image.
+*
+!libpalmsdk.so
+!libimutils.so
+!libcrypto.so.1.1
+!models
+!palmsdk.py
+!app.py
