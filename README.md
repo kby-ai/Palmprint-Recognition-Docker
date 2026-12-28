@@ -55,7 +55,7 @@ It includes features that allow for testing plamprint recognition between two im
 
 This project demonstrates `KBY-AI`'s `Palmprint Recognition Server SDK`, which requires a license per machine.
 
-- The code below shows how to use the license: https://github.com/kby-ai/Palmprint-Recognition-Docker/blob/290f714ca49496164f0586f277b6104bfd164ad7/app.py#L21-L31
+- The code below shows how to use the license: https://github.com/kby-ai/Palmprint-Recognition-Docker/blob/08fd964ef12e01754e16d1fbdd061e1ad24ea26a/app.py#L40-L45
 
 - To request the license, please provide us with the `machine code` obtained from the `getMachineCode` function.
 
