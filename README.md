@@ -127,58 +127,31 @@ This project demonstrates `KBY-AI`'s `Palmprint Recognition Server SDK`, which r
   - `SDK` can be tested on the following URL: `http://127.0.0.1:9004`
 
 ## About SDK
-
-### 1. Initializing the SDK
-
-- Import SDK python package
-  ```python
-  import handtool
-  ```
-- Create new object for using `SDK` 
-  ```python
-  config = handtool.EncoderConfig()
-  encoder = handtool.create_encoder(config)  
-  ```
-- Obtain the `machine code` to activate and request a license
-  ```python
-  machineCode = encoder.getMachineCode()
-  print("\nmachineCode: ", machineCode.decode('utf-8'))
-  ```
-- Activate the `SDK` using the license key
-  ```python
-  ret = encoder.setActivation(license.encode('utf-8'))
-  print("\nactivation: ", ret)
-  ```  
-  Once `ret` value is zero, SDK can get work started
-
-### 2. APIs
-  - Hand Detection
+### 1. APIs
+  | Endpoint | Request |
+  |---|---|
+  | `POST /compare_palm` | Form files `file1` and `file2` |
+  | `POST /compare_palm_base64` | JSON with `base64_1` and `base64_2` |
   
-    The `SDK` provides a single API for detecting hands, determining `hand landmark`.</br>
-    The function can be used as follows:
-    ```python
-    hand_type, x1, y1, x2, y2, detect_state = encoder.detect_using_bytes(img)
-    roi = mat_to_bytes(get_roi(img, hand_type, x1, y1, x2, y2))
-    ```
-    * `hand_type`: it indicates hand type value, `0` value: `left hand`, `1` value: `right hand`.
-    * `x1`, `y1`, `x2`, `y2`: hand landmark points to get `ROI` image.
-    * `roi`: hand `ROI(Region Of Interest)` image to get palm feature.
-  - Create Feature
-    `encode_using_bytes` function returns palmprint feature against `ROI` data.</br>
-    ```python    
-    palmprint = encoder.encode_using_bytes(roi)
-    ```
-    * `roi`: hand `ROI(Region Of Interest)` image to get palm feature.
-    * `palmprint`: palmprint feature calculated from hand `ROI` data.    
-  - Similiarity
-    The `compare_to` function takes two palmprint `feature`s as a parameter and returns `score` value to determine whether 2 input hands are from the same or different.
-    ```python
-    one_palmprint_code = encoder.encode_using_bytes(roi1)
-    another_palmprint_code = encoder.encode_using_bytes(roi2)
-    score = one_palmprint_code.compare_to(another_palmprint_code)
-    ```
+  ```bash
+  curl -F file1=@gradio/palm_examples/palm1_l1.jpg -F file2=@gradio/palm_examples/palm1_l2.jpg \
+      http://127.0.0.1:8084/compare_palm
+  ```
+  
+  ```json
+  {"match":true,"resultCode":"Ok","similarity":0.8491,"threshold":0.65}
+  ```
+  
+  If the comparison is not possible, `resultCode` gives the reason: `No palm1`,
+  `No palm2`, `Failed to open file1`, `Failed to open file2` or `SDK is not activated`.
+### 2. Sample Results
+Similarity of the photos in `gradio/palm_examples`, measured with the `Docker` container on `2026-12-28`. A score above `0.65` is a match (bold).
 
-### 3. Threshold
-  The threshold is `0.15` as a default.
-  https://github.com/kby-ai/Palmprint-Recognition-Docker/blob/ddf1f039c55534d7189fda162b5c4df844131b72/app.py#L12-L13
+| Palm 1 | `palm1_l2.jpg` | `palm2_r2.jpg` | `palm3_r2.jpg` |
+|---|---|---|---|
+| `palm1_l1.jpg` | **0.849** | 0.016 | 0.013 |
+| `palm2_r1.jpg` | 0.068 | **0.868** | 0.046 |
+| `palm3_r1.jpg` | 0.013 | 0.020 | **0.724** |
 
+All `9` results are correct: photos with the same palm number show the same palm.
+This is a small reference check, not a measure of overall accuracy.
