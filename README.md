@@ -17,7 +17,7 @@
 #### 🙋‍♀️ Docker Hub - [Here](https://hub.docker.com/r/kbyai/palmprint-recognition)
 ```bash
 sudo docker pull kbyai/palmprint-recognition:latest
-sudo docker run -v ./license.txt:/root/kby-ai-palmprint/license.txt -p 8081:8080 -p 9001:9000 kbyai/palmprint-recognition:latest
+sudo docker run -v ./license.txt:/home/ubuntu/kby-ai-palmprint/license.txt -p 8084:8080 -p 9004:9000 kbyai/palmprint-recognition:latest
 ```
 
 # Palmprint Recognition-Docker
@@ -48,8 +48,8 @@ It includes features that allow for testing plamprint recognition between two im
   
 ### Postman
   The `API` can be evaluated through `Postman` tool. Here are the endpoints for testing:
-  - Test with an image file: Send a `POST` request to `http://89.116.159.229:8084/compare_palmprint`.
-  - Test with a `base64-encoded` image: Send a `POST` request to `http://89.116.159.229:8084/compare_palmprint_base64`.
+  - Test with an image file: Send a `POST` request to `http://89.116.159.229:8084/compare_palm`.
+  - Test with a `base64-encoded` image: Send a `POST` request to `http://89.116.159.229:8084/compare_palm_base64`.
     
     ![image](https://github.com/user-attachments/assets/4c5a528d-572c-46fe-b2de-6f387929b181)
 
@@ -74,7 +74,6 @@ This project demonstrates `KBY-AI`'s `Palmprint Recognition Server SDK`, which r
   - `RAM`: 4 GB or more (Recommended: 8 GB)
   - `HDD`: 4 GB or more (Recommended: 8 GB)
   - `OS`: `Ubuntu 20.04` or later
-  - Dependency: `OpenVINO™ Runtime` (Version: 2022.3)
 
 ### 2. Setup and Test
   - Clone the project:
@@ -90,7 +89,7 @@ This project demonstrates `KBY-AI`'s `Palmprint Recognition Server SDK`, which r
     ```
   - Run the `Docker` container:
     ```bash
-    sudo docker run -v ./license.txt:/root/kby-ai-palmprint/license.txt -p 8081:8080 -p 9001:9000 kby-ai-palmprint
+    sudo docker run -v ./license.txt:/home/ubuntu/kby-ai-palmprint/license.txt -p 8084:8080 -p 9004:9000 kby-ai-palmprint
     ```
   - Send us the `machine code` and then we will give you a license key to make the `SDK` activate.
   
@@ -102,9 +101,9 @@ This project demonstrates `KBY-AI`'s `Palmprint Recognition Server SDK`, which r
 
   - Here are the endpoints to test the `API` through `Postman`:
 
-    Test with an image file: Send a `POST` request to `http://{xx.xx.xx.xx}:8081/compare_palmprint`.
+    Test with an image file: Send a `POST` request to `http://{xx.xx.xx.xx}:8084/compare_palm`.
     
-    Test with a `base64-encoded` image: Send a `POST` request to `http://{xx.xx.xx.xx}:8081/compare_palmprint_base64`.
+    Test with a `base64-encoded` image: Send a `POST` request to `http://{xx.xx.xx.xx}:8084/compare_palm_base64`.
 
 ### 3. Execute the Gradio demo
   - Setup `Gradio`
@@ -117,9 +116,10 @@ This project demonstrates `KBY-AI`'s `Palmprint Recognition Server SDK`, which r
   - Run the demo with the following command:
     ```bash
     cd gradio
+    pip install -r requirements.txt
     python demo.py
     ```
-  - `SDK` can be tested on the following URL: `http://127.0.0.1:9000`
+  - `SDK` can be tested on the following URL: `http://127.0.0.1:9004`
 
 ## About SDK
 
