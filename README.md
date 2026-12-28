@@ -104,13 +104,6 @@ This project demonstrates `KBY-AI`'s `Palmprint Recognition Server SDK`, which r
     Test with a `base64-encoded` image: Send a `POST` request to `http://{xx.xx.xx.xx}:8084/compare_palm_base64`.
 
 ### 3. Execute the Gradio demo
-  - Setup `Gradio`
-    Ensure that the necessary dependencies are installed. </br>
-    `Gradio` requires `Python 3.6` or above. </br>
-    Install `Gradio` using `pip` by running the following command:
-    ```bash
-    pip install gradio
-    ```
   - Run the demo with the following command:
     ```bash
     cd gradio
