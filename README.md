@@ -43,15 +43,13 @@ It includes features that allow for testing plamprint recognition between two im
 ### Online Demo
   This `SDK` can be tested on online test demo page [here](https://web.kby-ai.com):
   > Please select tab 'Palmprint Recognition` for this SDK
-  
-  ![image](https://github.com/user-attachments/assets/4e660694-f5bf-4f00-be2b-822c093e2d94)
+  ![image](https://github.com/user-attachments/assets/717aff3f-0e3e-4111-9976-186d84362713)
   
 ### Postman
   The `API` can be evaluated through `Postman` tool. Here are the endpoints for testing:
   - Test with an image file: Send a `POST` request to `http://89.116.159.229:8084/compare_palm`.
   - Test with a `base64-encoded` image: Send a `POST` request to `http://89.116.159.229:8084/compare_palm_base64`.
-    
-    ![image](https://github.com/user-attachments/assets/4c5a528d-572c-46fe-b2de-6f387929b181)
+    ![image](https://github.com/user-attachments/assets/14db34cd-ee24-4c04-a0fe-6f06a254067b)
 
 ## SDK License
 
